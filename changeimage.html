@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Changer</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      padding: 50px;
+    }
+    img {
+      width: 300px;
+      height: 200px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 8px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>Click the button to change the image</h2>
+  <img id="myImage" src="" alt="Image">
+  <br>
+  <button onclick="changeImage()">Next Image</button>
+
+  <script>
+    const images = [
+     "https://cdn.pixabay.com/photo/2024/05/26/10/15/bird-8788491_1280.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJZwB8QNPSJHaS8pWFvLQ1xbIe0Kaff0QbJ3CuFTJw-yd4cXr7DQk7LhZJDpAQOvEmmhQ&usqp=CAU",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfSlt-JccPJIL_ssLs1YmIykaEMlfW4L4agOEKoYfg73jcU99NKBv8dJiTc8eF70uae0g&usqp=CAU",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYCUinvLt9bTCpJ5gdhoB7bl5SXrnOnqDKCcgLsuEPqu_DQPSE1KdiCFqoVAITtF6ZRts&usqp=CAU",
+     ];
+    let index = 0;
+
+    function changeImage() {
+      index++;
+      if (index >= images.length) {
+        index = 0; 
+      }
+      document.getElementById("myImage").src = images[index];
+    }
+  </script>
+</body>
+</html>
+
